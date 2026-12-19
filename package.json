@@ -1,0 +1,28 @@
+{
+  "name": "deploypia",
+  "version": "0.0.1",
+  "description": "Deploypia Storage SDK for Node, browsers and React: upload, list, delete, move and build resized picture links.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist-test/tests/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": { "react": ">=17" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "@types/node": "^22.0.0", "@types/react": "^18.3.0", "react": "^18.3.0", "typescript": "^5.6.0" },
+  "engines": { "node": ">=18" },
+  "keywords": ["deploypia", "storage", "upload", "images", "cdn"],
+  "repository": {"type": "git", "url": "git+https://github.com/Deploypia/deploypia_typescript.git"},
+  "homepage": "https://docs.deploypia.com"
+}
